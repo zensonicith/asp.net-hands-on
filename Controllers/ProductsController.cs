@@ -1,11 +1,14 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyWebApi.Domain.DTOs;
 using MyWebApi.Domain.Model;
 using MyWebApi.Services;
 using MyWebApi.Utils.CustomPipeline;
+using System.Security;
+using System.Security.Permissions;
 
-namespace MyApp.Namespace
+namespace MyWebApi.Controllers
 {
     // Add filter to verify apiToken in header for create, update and delete requests
     [Route("api/[controller]")]
@@ -13,6 +16,7 @@ namespace MyApp.Namespace
     public class ProductsController : ControllerBase
     {
         private readonly IProductService _productService;
+
         public ProductsController(IProductService productService)
         {
             _productService = productService;
@@ -25,6 +29,7 @@ namespace MyApp.Namespace
             return Ok(products);
         }
 
+        [Authorize(Policy = "ProductRead")]
         [HttpGet("{id}")]
         public IActionResult GetProductById([FromRoute] int id)
         {
@@ -36,7 +41,8 @@ namespace MyApp.Namespace
             return Ok(product);
         }
 
-        [ApiKey]
+        //[ApiKey]
+        [Authorize(Policy = "ProductWrite")]
         [HttpPost]
         public IActionResult CreateProduct([FromBody] ProductDTO productDto)
         {
@@ -44,7 +50,8 @@ namespace MyApp.Namespace
             return CreatedAtAction(nameof(GetProductById), new { id = productDto.ProductId }, productDto);
         }
 
-        [ApiKey]
+        //[ApiKey]
+        [Authorize(Policy = "ProductWrite")]
         [HttpPut("{id}")]
         public IActionResult UpdateProduct([FromRoute] int id, [FromBody] ProductDTO productDto)
         {
@@ -57,7 +64,8 @@ namespace MyApp.Namespace
             return Ok();
         }
 
-        [ApiKey]
+        //[ApiKey]
+        [Authorize(Policy = "ProductWrite")]
         [HttpDelete("{id}")]
         public IActionResult DeleteProduct([FromRoute] int id)
         {

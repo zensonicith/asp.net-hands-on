@@ -1,13 +1,14 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyWebApi.Domain.DTOs;
 using MyWebApi.Services;
 
-namespace MyApp.Namespace
+namespace MyWebApi.Controllers
 {
-    // Add middleware to verify apiToken in header for all requests
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Senior")]
     public class OrdersController : ControllerBase
     {
         private readonly IOrderService _orderService;
@@ -42,7 +43,6 @@ namespace MyApp.Namespace
         }
 
         [HttpPut("{id}")]
-        [Consumes("application/json")]
         public IActionResult UpdateOrder([FromRoute] int id, [FromBody] OrderDTO orderDto)
         {
             var existingOrder = _orderService.GetOrderById(id);
