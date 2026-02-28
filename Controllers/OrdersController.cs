@@ -8,7 +8,8 @@ namespace MyWebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Senior")]
+    [Authorize(Policy = "OrderWrite")]
+    [Authorize(Policy = "OrderRead")]
     public class OrdersController : ControllerBase
     {
         private readonly IOrderService _orderService;

@@ -47,7 +47,7 @@ namespace MyWebApi.Controllers
         }
 
         //[ApiKey]
-        [Authorize(Policy = "ProductWrite")]
+        [Authorize(Roles = "Senior")]
         [HttpPost]
         public IActionResult CreateProduct([FromBody] ProductDTO productDto)
         {
@@ -56,7 +56,7 @@ namespace MyWebApi.Controllers
         }
 
         //[ApiKey]
-        [Authorize(Policy = "ProductWrite")]
+        [Authorize(Policy = "SeniorOnly")]
         [HttpPut("{id}")]
         public IActionResult UpdateProduct([FromRoute] int id, [FromBody] ProductDTO productDto)
         {
@@ -70,7 +70,7 @@ namespace MyWebApi.Controllers
         }
 
         //[ApiKey]
-        [Authorize(Policy = "ProductWrite")]
+        [Authorize(Policy = "SeniorOnly")]
         [HttpDelete("{id}")]
         public IActionResult DeleteProduct([FromRoute] int id)
         {
