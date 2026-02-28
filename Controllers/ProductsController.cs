@@ -6,6 +6,7 @@ using MyWebApi.Domain.Model;
 using MyWebApi.Services;
 using MyWebApi.Utils.CustomPipeline;
 using System.Security;
+using System.Security.Claims;
 using System.Security.Permissions;
 
 namespace MyWebApi.Controllers
@@ -29,10 +30,14 @@ namespace MyWebApi.Controllers
             return Ok(products);
         }
 
-        [Authorize(Policy = "ProductRead")]
         [HttpGet("{id}")]
         public IActionResult GetProductById([FromRoute] int id)
         {
+            if (!User.HasClaim("permissions", "product-read"))
+            {
+                return Forbid();
+            }
+
             var product = _productService.GetProductById(id);
             if (product == null)
             {
