@@ -1,5 +1,6 @@
 ﻿using MyWebApi.Domain.DTOs;
 using MyWebApi.Domain.Model;
+using MyWebApi.Exceptions.CustomExceptions;
 
 namespace MyWebApi.Services
 {
@@ -17,7 +18,7 @@ namespace MyWebApi.Services
         }
         public Order GetOrderById(int id)
         {
-            return _orders.FirstOrDefault(o => o.Id == id);
+            return _orders.First(o => o.Id == id) ?? throw new NotFoundException("Order not found!");
         }
         public void CreateOrder(OrderDTO orderDto)
         {

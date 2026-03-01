@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyWebApi.Domain.DTOs;
 using MyWebApi.Services;
+using MyWebApi.Exceptions;
+using MyWebApi.Exceptions.CustomExceptions;
 
 namespace MyWebApi.Controllers
 {
@@ -31,7 +33,7 @@ namespace MyWebApi.Controllers
             var order = _orderService.GetOrderById(id);
             if (order == null)
             {
-                return NotFound();
+                throw new NotFoundException($"Order ID not found: {id}");
             }
             return Ok(order);
         }
@@ -49,7 +51,7 @@ namespace MyWebApi.Controllers
             var existingOrder = _orderService.GetOrderById(id);
             if (existingOrder == null)
             {
-                return NotFound();
+                throw new NotFoundException($"Order ID not found: {id}");
             }
             _orderService.UpdateOrder(id, orderDto);
             return Ok();

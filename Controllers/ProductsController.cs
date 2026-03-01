@@ -8,6 +8,9 @@ using MyWebApi.Utils.CustomPipeline;
 using System.Security;
 using System.Security.Claims;
 using System.Security.Permissions;
+using MyWebApi.Exceptions;
+using MyWebApi.Exceptions.CustomExceptions;
+
 
 namespace MyWebApi.Controllers
 {
@@ -35,13 +38,13 @@ namespace MyWebApi.Controllers
         {
             if (!User.HasClaim("permissions", "product-read"))
             {
-                return Forbid();
+                throw new ForbiddenAccessException("You do not have permission to interact with this endppint! Please login, redirect to login page...");
             }
 
             var product = _productService.GetProductById(id);
             if (product == null)
             {
-                return NotFound();
+                throw new NotFoundException($"Product ID not found: {id}");
             }
             return Ok(product);
         }
@@ -63,7 +66,7 @@ namespace MyWebApi.Controllers
             var existingProduct = _productService.GetProductById(id);
             if (existingProduct == null)
             {
-                return NotFound();
+                throw new NotFoundException($"Product ID not found: {id}");
             }
             _productService.UpdateProduct(id, productDto);
             return Ok();
